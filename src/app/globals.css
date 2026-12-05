@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default Theme Tokens: Luxury Editorial (Hex + RGB Channels) */
+  --bg-primary: #FAF7F2;
+  --bg-secondary: #EFE6D8;
+  --bg-accent-dark: #4A1525;
+  --bg-cinematic: #161618;
+  --text-primary: #161618;
+  --text-secondary: #5C544D;
+  --text-inverse: #FAF7F2;
+  --accent-gold: #C5A059;
+
+  --bg-primary-rgb: 250 247 242;
+  --bg-secondary-rgb: 239 230 216;
+  --bg-accent-dark-rgb: 74 21 37;
+  --bg-cinematic-rgb: 22 22 24;
+  --text-primary-rgb: 22 22 24;
+  --text-secondary-rgb: 92 84 77;
+  --text-inverse-rgb: 250 247 242;
+  --accent-gold-rgb: 197 160 89;
+
+  --border-hairline: rgba(197, 160, 89, 0.35);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+}
+
+/* Lenis Smooth Scroll Recommended Styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Subtle Editorial Paper Grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(22, 22, 24, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Custom Hairline Border */
+.hairline-gold {
+  border-color: var(--border-hairline);
+}
+
+/* Cover CTA Shimmer Effect */
+@keyframes editorialShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.animate-editorial-shimmer {
+  animation: editorialShimmer 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hide scrollbars cleanly while keeping scroll functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================================
+ * JAVANESE ROYAL NOIR — LUXURY EDITORIAL MOTION
+ * ============================================================================ */
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes goldShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes galleryMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 225, 0.28),
+    transparent
+  );
+  animation: goldShimmerSweep 6.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  pointer-events: none;
+}
+
+.animate-gallery-marquee {
+  display: flex;
+  width: max-content;
+  animation: galleryMarquee 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-gallery-marquee:hover,
+.animate-gallery-marquee:active {
+  animation-play-state: paused;
+}
+@keyframes galleryMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-gallery-marquee {
+  display: flex;
+  width: max-content;
+  animation: galleryMarquee 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-gallery-marquee:hover,
+.animate-gallery-marquee:active {
+  animation-play-state: paused;
+}
