@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
-  title: "Maison Élan — Digital Wedding Invitation Platform",
+  title: "HBLABS — Digital Wedding Invitation Platform",
   description:
     "Platform undangan pernikahan digital editorial mewah dengan multi-tema dan personalisasi tamu real-time.",
 };

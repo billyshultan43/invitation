@@ -85,7 +85,7 @@ export function AdminSidebar({ userEmail, userName }: AdminSidebarProps) {
       {/* Mobile Header Bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b hairline-gold bg-ivory/95 px-5 py-3.5 backdrop-blur-md lg:hidden">
         <div>
-          <p className="font-script text-2xl leading-none text-gold">Maison Élan</p>
+          <p className="font-script text-2xl leading-none text-gold">HBLABS</p>
           <p className="text-[10px] uppercase tracking-[0.2em] text-ink-secondary">
             Admin Studio
           </p>
@@ -111,7 +111,7 @@ export function AdminSidebar({ userEmail, userName }: AdminSidebarProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="border-b hairline-gold px-6 py-6">
-              <p className="font-script text-3xl text-gold">Maison Élan</p>
+              <p className="font-script text-3xl text-gold">HBLABS</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-burgundy">
                 Wedding Platform
               </p>
@@ -138,7 +138,7 @@ export function AdminSidebar({ userEmail, userName }: AdminSidebarProps) {
       {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:flex lg:w-68 lg:shrink-0 lg:flex-col lg:border-r hairline-gold lg:bg-ivory/90">
         <div className="border-b hairline-gold px-7 py-7">
-          <p className="font-script text-3xl text-gold">Maison Élan</p>
+          <p className="font-script text-3xl text-gold">HBLABS</p>
           <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-burgundy">
             Editorial Studio
           </p>

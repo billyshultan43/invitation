@@ -32,7 +32,7 @@ export async function generateMetadata({
 
   if (!data) {
     return {
-      title: "Undangan Tidak Ditemukan — Maison Élan",
+      title: "Undangan Tidak Ditemukan — HBLABS",
       description: "Undangan pernikahan digital eksklusif.",
     };
   }
@@ -50,7 +50,7 @@ export async function generateMetadata({
 
   const pageTitle = toParam
     ? `${coupleTitle} — Kepada Yth. ${toParam}`
-    : `${coupleTitle} — Maison Élan`;
+    : `${coupleTitle} — HBLABS`;
 
   const formattedDate = data.invitation.wedding_date
     ? formatIndonesianDate(data.invitation.wedding_date)

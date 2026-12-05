@@ -1,5 +1,5 @@
 -- ============================================================================
--- MAISON ÉLAN — DIGITAL WEDDING INVITATION PLATFORM
+-- HBLABS— DIGITAL WEDDING INVITATION PLATFORM
 -- Phase 3: Initial Database Schema, Indexes, RLS Policies, Storage & Seed Data
 -- ============================================================================
 
