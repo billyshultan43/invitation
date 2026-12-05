@@ -58,7 +58,7 @@ export default function HomePage() {
           </p>
 
           <p className="mt-5 font-script text-3xl text-gold md:text-4xl">
-            Maison Élan
+            HBLABS
           </p>
 
           <h1 className="mt-2 max-w-2xl font-display text-4xl font-light leading-tight tracking-tight text-charcoal md:text-6xl">
@@ -186,7 +186,7 @@ export default function HomePage() {
       <footer className="border-t hairline-gold bg-champagne/40">
         <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-ink-secondary sm:flex-row sm:items-center md:px-10">
           <div>
-            <span className="font-script text-xl text-gold">Maison Élan</span>
+            <span className="font-script text-xl text-gold">HBLABS</span>
             <span className="mx-2 text-charcoal/30">•</span>
             <span>Digital Wedding Invitation Platform</span>
           </div>
