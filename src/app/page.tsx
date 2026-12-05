@@ -57,9 +57,9 @@ export default function HomePage() {
             Studio Undangan Pernikahan Digital
           </p>
 
-          <p className="mt-5 font-script text-3xl text-gold md:text-4xl">
-            HBLABS
-          </p>
+          <p className="mt-5 font-display text-2xl font-semibold tracking-[0.28em] uppercase text-gold md:text-3xl">
+  HBLABS
+</p>
 
           <h1 className="mt-2 max-w-2xl font-display text-4xl font-light leading-tight tracking-tight text-charcoal md:text-6xl">
             Undangan Pernikahan Digital yang Elegan &amp; Berkesan
