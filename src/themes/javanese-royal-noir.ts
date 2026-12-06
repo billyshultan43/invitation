@@ -4,9 +4,11 @@ import { darkCinematicTheme } from "./dark-cinematic";
 export const javaneseRoyalNoirTheme: ThemeDefinition = {
   ...darkCinematicTheme,
   slug: "javanese-royal-noir",
-  name: "Javanese Royal Noir",
+  concept: "adat",
+  name: "Tema Adat",
+  tagline: "Konsep Adat • Royal Noir & Emas Klasik",
   description:
-    "Tema hitam pekat obsidian dan emas metalik dengan ornamen Gunungan Wayang serta pembatas Batik Kawung.",
+    "Tema konsep busana adat dengan latar hitam pekat obsidian, aksen emas metalik, ornamen Gunungan, serta pembatas motif tradisional.",
   colors: {
     ...darkCinematicTheme.colors,
     bgPrimary: "#0A0908",

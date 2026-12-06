@@ -1,6 +1,6 @@
 import type React from "react";
 import type { ThemeConfigJSON, ThemeRecord } from "@/types/database";
-import type { ThemeDefinition } from "@/types/theme";
+import type { ThemeConcept, ThemeDefinition } from "@/types/theme";
 import { javaneseRoyalNoirTheme } from "./javanese-royal-noir";
 import { luxuryEditorialTheme } from "./luxury-editorial";
 import { royalLuxuryTheme } from "./royal-luxury";
@@ -8,18 +8,44 @@ import { modernMinimalistTheme } from "./modern-minimalist";
 import { romanticFloralTheme } from "./romantic-floral";
 import { darkCinematicTheme } from "./dark-cinematic";
 
+export const ADAT_THEME_SLUG = "javanese-royal-noir";
+export const OUTDOOR_THEME_SLUG = "romantic-floral";
+export const FORMAL_THEME_SLUG = "luxury-editorial";
+
 export const THEME_PRESETS: ThemeDefinition[] = [
   javaneseRoyalNoirTheme,
-  luxuryEditorialTheme,
-  royalLuxuryTheme,
-  modernMinimalistTheme,
   romanticFloralTheme,
+  luxuryEditorialTheme,
+  modernMinimalistTheme,
+  royalLuxuryTheme,
   darkCinematicTheme,
 ];
 
 export const THEME_REGISTRY: Record<string, ThemeDefinition> = Object.fromEntries(
   THEME_PRESETS.map((theme) => [theme.slug, theme])
 );
+
+export function getThemeConcept(slug?: string | null): ThemeConcept {
+  const normalized = (slug || "").toLowerCase().trim();
+  if (
+    normalized === ADAT_THEME_SLUG ||
+    normalized === "tema adat" ||
+    normalized === "tema-adat"
+  ) {
+    return "adat";
+  }
+  if (normalized === OUTDOOR_THEME_SLUG || normalized === "outdoor") {
+    return "outdoor";
+  }
+  if (
+    normalized === FORMAL_THEME_SLUG ||
+    normalized === "formal" ||
+    normalized === "luxury editorial"
+  ) {
+    return "formal";
+  }
+  return "casual";
+}
 
 function hexToRgba(hex: string, alpha: number): string {
   const sanitized = hex.replace("#", "").trim();
@@ -49,22 +75,31 @@ function hexToRgbChannels(hex: string): string {
   return `${r} ${g} ${b}`;
 }
 
-/**
- * Menggabungkan preset tema lokal, konfigurasi dari database Supabase,
- * serta custom_styles per undangan (jika ada).
- */
 export function resolveThemeDefinition(
   themeRecord?: ThemeRecord | null,
   customStyles?: Record<string, unknown> | null
 ): ThemeDefinition {
-  const slug = themeRecord?.slug || "javanese-royal-noir";
-  const basePreset = THEME_REGISTRY[slug] || javaneseRoyalNoirTheme;
+  const rawSlug = (themeRecord?.slug || ADAT_THEME_SLUG).trim();
+  const normalized = rawSlug.toLowerCase();
+  const mappedSlug =
+    normalized === "outdoor"
+      ? OUTDOOR_THEME_SLUG
+      : normalized === "tema adat" || normalized === "tema-adat"
+      ? ADAT_THEME_SLUG
+      : normalized === "formal" || normalized === "luxury editorial"
+      ? FORMAL_THEME_SLUG
+      : rawSlug;
+
+  const basePreset = THEME_REGISTRY[mappedSlug] || javaneseRoyalNoirTheme;
+  const concept = getThemeConcept(basePreset.slug);
   const dbConfig = (themeRecord?.config || {}) as Partial<ThemeConfigJSON>;
   const customColors = (customStyles?.colors || {}) as Partial<ThemeDefinition["colors"]>;
+
   return {
     ...basePreset,
-    name: themeRecord?.name || basePreset.name,
-    description: themeRecord?.description || basePreset.description,
+    concept,
+    name: basePreset.name,
+    description: basePreset.description,
     colors: {
       ...basePreset.colors,
       ...(dbConfig.colors || {}),
@@ -75,9 +110,11 @@ export function resolveThemeDefinition(
       dbConfig.frameStyle ||
       basePreset.frameStyle,
     ornamentStyle:
-      (customStyles?.ornamentStyle as ThemeDefinition["ornamentStyle"]) ||
-      dbConfig.ornamentStyle ||
-      basePreset.ornamentStyle,
+      concept === "adat" || concept === "formal"
+        ? basePreset.ornamentStyle
+        : ((customStyles?.ornamentStyle as ThemeDefinition["ornamentStyle"]) ||
+            dbConfig.ornamentStyle ||
+            "minimal-line"),
     motionPreset:
       (customStyles?.motionPreset as ThemeDefinition["motionPreset"]) ||
       dbConfig.motionPreset ||
@@ -85,9 +122,6 @@ export function resolveThemeDefinition(
   };
 }
 
-/**
- * Menghasilkan CSS Custom Properties (Hex + RGB Channels) untuk container undangan
- */
 export function buildThemeCssVariables(theme: ThemeDefinition): React.CSSProperties {
   return {
     "--bg-primary": theme.colors.bgPrimary,

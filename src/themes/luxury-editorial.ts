@@ -1,26 +1,24 @@
 import type { ThemeDefinition } from "@/types/theme";
+import { royalLuxuryTheme } from "./royal-luxury";
 
 export const luxuryEditorialTheme: ThemeDefinition = {
+  ...royalLuxuryTheme,
   slug: "luxury-editorial",
-  name: "Luxury Editorial",
-  tagline: "Timeless Ivory & Deep Burgundy",
+  name: "Formal",
+  concept: "formal",
   description:
-    "Palet hangat Ivory, Champagne Silk, Deep Burgundy, dan aksen Burnished Gold dengan bingkai lengkung editorial.",
+    "Nuansa krem hangat dan beludru olive klasik dengan amplop segel lilin, bingkai ukir, dan tipografi kaligrafi formal.",
   colors: {
-    bgPrimary: "#FAF7F2",
-    bgSecondary: "#EFE6D8",
-    bgAccentDark: "#4A1525",
-    bgCinematic: "#161618",
-    textPrimary: "#161618",
-    textSecondary: "#5C544D",
-    textInverse: "#FAF7F2",
-    accentGold: "#C5A059",
+    bgPrimary: "#F6EAD4",
+    bgSecondary: "#EDE0C8",
+    bgAccentDark: "#525B3E",
+    bgCinematic: "#3E462E",
+    textPrimary: "#3A3629",
+    textSecondary: "#6B6654",
+    textInverse: "#F6EAD4",
+    accentGold: "#B5A48B",
   },
   frameStyle: "arch",
-  ornamentStyle: "star-hairline",
+  ornamentStyle: "minimal-line",
   motionPreset: "editorial-smooth",
-  surface: {
-    showPaperGrain: true,
-    isDarkBase: false,
-  },
 };

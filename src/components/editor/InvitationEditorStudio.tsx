@@ -15,6 +15,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { THEME_REGISTRY } from "@/themes/engine";
 import type {
   EventRecord,
   FullInvitationData,
@@ -237,11 +238,14 @@ export function InvitationEditorStudio({
             }
             className="rounded-full border hairline-gold bg-champagne/50 px-3.5 py-2 text-xs font-medium text-charcoal focus:border-gold focus:outline-none"
           >
-            {availableThemes.map((t) => (
-              <option key={t.id} value={t.id}>
-                Tema: {t.name}
-              </option>
-            ))}
+            {availableThemes.map((t) => {
+              const displayName = THEME_REGISTRY[t.slug]?.name || t.name;
+              return (
+                <option key={t.id} value={t.id}>
+                  Tema: {displayName}
+                </option>
+              );
+            })}
           </select>
 
           <div className="hidden items-center rounded-full border hairline-gold bg-champagne/40 p-0.5 md:flex">
@@ -385,6 +389,7 @@ export function InvitationEditorStudio({
               data={liveData}
               guestName="Bapak Billy & Partner"
               availableThemes={availableThemes}
+              initialThemeSlug={activeTheme?.slug}
               previewMode
             />
           </div>
