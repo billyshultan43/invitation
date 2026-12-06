@@ -1676,6 +1676,29 @@ export function StorySection({
 /* ============================================================================
 - 6. COUNTDOWN & MONTHLY CALENDAR SECTION
 - ============================================================================ */
+function parseCountdownDate(raw?: string | null): Date {
+  if (!raw) return new Date(2027, 8, 22, 0, 0, 0);
+
+  const m = raw.match(
+    /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/
+  );
+  if (m && !/[zZ]|[+-]\d{2}:?\d{2}$/.test(raw)) {
+    return new Date(
+      Number(m[1]),
+      Number(m[2]) - 1,
+      Number(m[3]),
+      Number(m[4]),
+      Number(m[5]),
+      Number(m[6] || "0")
+    );
+  }
+
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime())
+    ? new Date(2027, 8, 22, 0, 0, 0)
+    : parsed;
+}
+
 export function CountdownSection({
   invitation,
   primaryEvent,
@@ -1687,7 +1710,7 @@ export function CountdownSection({
   bgPhoto?: string;
   concept?: ThemeConcept;
 }) {
-  const targetDateStr = primaryEvent?.event_date || invitation.wedding_date;
+  const targetDateStr = invitation.wedding_date || primaryEvent?.event_date;
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -1697,7 +1720,7 @@ export function CountdownSection({
   });
 
   useEffect(() => {
-    const target = new Date(targetDateStr).getTime();
+    const target = parseCountdownDate(targetDateStr).getTime();
     const update = () => {
       const diff = Math.max(0, target - Date.now());
       setTimeLeft({
@@ -1713,10 +1736,7 @@ export function CountdownSection({
   }, [targetDateStr]);
 
   const calendarMeta = useMemo(() => {
-    const parsed = new Date(targetDateStr);
-    const validDate = Number.isNaN(parsed.getTime())
-      ? new Date(2027, 8, 22)
-      : parsed;
+    const validDate = parseCountdownDate(targetDateStr);
     const year = validDate.getFullYear();
     const month = validDate.getMonth();
     const day = validDate.getDate();
@@ -1745,7 +1765,6 @@ export function CountdownSection({
       gCalUrl,
     };
   }, [targetDateStr, invitation, primaryEvent]);
-
   if (concept === "outdoor") return null;
 
   if (concept === "formal") {

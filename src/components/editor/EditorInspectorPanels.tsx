@@ -1,5 +1,6 @@
 "use client";
 
+import { fromLocalDateTimeInput, toLocalDateTimeInput } from "@/lib/utils";
 import React, { useState } from "react";
 import { Plus, Trash2, Upload } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -23,9 +24,8 @@ export function GeneralAndCoupleInspector({
   invitation,
   onChange,
 }: GeneralInspectorProps) {
-  const localDateTime = invitation.wedding_date
-    ? new Date(invitation.wedding_date).toISOString().slice(0, 16)
-    : "2027-05-20T09:00";
+  const localDateTime =
+    toLocalDateTimeInput(invitation.wedding_date) || "2027-05-20T09:00";
 
   return (
     <div className="space-y-5">
@@ -67,16 +67,15 @@ export function GeneralAndCoupleInspector({
             type="datetime-local"
             value={localDateTime}
             onChange={(e) =>
-              onChange({
-                wedding_date: e.target.value
-                  ? new Date(e.target.value).toISOString()
-                  : invitation.wedding_date,
-              })
-            }
+  onChange({
+    wedding_date: e.target.value
+      ? (fromLocalDateTimeInput(e.target.value) ?? invitation.wedding_date)
+      : invitation.wedding_date,
+  })
+}
             className="mt-1 w-full rounded-xl border hairline-gold bg-ivory px-3 py-2 text-xs text-charcoal focus:border-gold focus:outline-none"
           />
         </div>
-
         <div>
           <label className="block text-[11px] font-medium text-ink-secondary">
             URL Musik Latar (MP3 Opsional)
