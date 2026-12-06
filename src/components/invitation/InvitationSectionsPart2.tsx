@@ -1240,13 +1240,13 @@ export function RsvpSection({
         <div className="text-center">
           <JavaneseGununganOrnament />
           <h2 className="mt-2 font-script text-4xl text-[#D4AF37]">
-            Konfirmasi Kehadiran
+            Attendance Confirmation
           </h2>
         </div>
 
         {submitted ? (
           <p className="mt-5 rounded-2xl border border-[#D4AF37]/40 bg-[#D4AF37]/15 p-4 text-center text-xs text-[#F3D88B]">
-            Terima kasih, konfirmasi kehadiran Anda telah tercatat.
+            Thank you, your attendance confirmation has been recorded.
           </p>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-3">
@@ -1447,7 +1447,7 @@ export function WishesSection({
 
         <div className="relative z-10 mx-auto max-w-sm">
           <h2 className="text-center font-display text-xl font-normal uppercase tracking-[0.24em] text-[#5A7787]">
-            KIRIM UCAPAN
+            SEND WISHES
           </h2>
 
           <form onSubmit={handlePostWish} className="mt-6 space-y-3.5 text-left">
